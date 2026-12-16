@@ -11,7 +11,8 @@ clock, Blitz (+8 seconds per find), and Zen with no clock — and three
 difficulties (Casual / Standard / Expert) that change time, hints, miss
 limit, click tolerance, score multiplier and hint style. Features a
 magnifier lens, a twin cursor mirrored on both postcards, a keyboard
-reticle, streak scoring, star ratings with a level map and saved progress,
+reticle, lantern-glow cold/warm/scorching feedback on a miss, streak
+scoring, star ratings with a level map and saved progress,
 pause, synthesized sound effects and a music-box loop. Plays offline in a
 desktop browser from static files; click a difference in either postcard,
 hold Shift for the magnifier, arrow keys + Enter to mark by keyboard,

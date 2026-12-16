@@ -1,5 +1,6 @@
 // Lantern Atlas — game logic: modes, difficulty, timer, streaks, hints,
-// magnifier lens, twin cursor, keyboard reticle, stars and level map.
+// magnifier lens, twin cursor, keyboard reticle, stars, level map and
+// lantern-glow proximity feedback on a miss (cold / warm / scorching).
 'use strict';
 const $ = id => document.getElementById(id);
 const cvL = $('cvL'), cvR = $('cvR');
@@ -265,8 +266,16 @@ function markAt(x, y) {
     score = Math.max(scoreAtStart, score - 30);
     marks.push({ x, y, t: Date.now() }); shakeUntil = Date.now() + 260; sfx.bad();
     const limit = modeCfg().missLimit(diffCfg());
+    // Lantern glow: how close that guess was to the nearest unfound difference.
+    const nearest = Math.min(...cur().diffs
+      .filter((d, idx) => !found.has(idx))
+      .map(d => Math.hypot(x - d.x, y - d.y) - d.r));
+    const glow = nearest <= 45 ? ' 🔥 Scorching — one is right beside your mark!'
+      : nearest <= 110 ? ' 🕯 Warm — the lantern glows brighter nearby.'
+      : nearest <= 200 ? ' 🌙 Cool — keep sweeping the postcard.'
+      : ' ❄ Cold — that corner hides nothing.';
     say('✗ Not a difference. −30 points' +
-        (isFinite(limit) ? ', ' + Math.max(0, limit - misses) + ' misses left.' : '.'));
+        (isFinite(limit) ? ', ' + Math.max(0, limit - misses) + ' misses left.' : '.') + glow);
     if (misses >= limit) endLevel(false, '💥 Out of misses — the lantern-maker wins this round.');
   }
   render(); requestAnimationFrame(loop);
